@@ -18,4 +18,11 @@ $('localplayer').onended=()=>{if(active===$('course').value&&idx+1<library().len
 $('startqueue').onclick=()=>playLocal(0);
 $('exportmanifest').onclick=()=>{const data={course:$('course').value,files:library().map((f,i)=>({order:i+1,name:f.name,bytes:f.size,type:f.type,rights:'user to verify'}))};const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='course-'+$('course').selectedIndex+'-manifest.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('load').addEventListener('click',stopLocal);
+
+const guestChannel=new BroadcastChannel('gc-course-01');
+function guestState(){const p=$('localplayer');guestChannel.postMessage({type:'state',ready:$('course').selectedIndex===0&&library().length>0,playing:!!active&&!p.paused&&$('course').selectedIndex===0});}
+guestChannel.onmessage=e=>{if(e.data?.type==='query'){guestState();return}if(e.data?.type!=='toggle'||$('course').selectedIndex!==0||!library().length)return;const p=$('localplayer');if(active&&!p.paused)p.pause();else if(active)p.play().catch(()=>{ $('localstatus').textContent='Press Play in Music Lab to enable audio';guestChannel.postMessage({type:'blocked'});});else playLocal(0);guestState()};
+for(const event of ['play','pause','ended','error'])$('localplayer').addEventListener(event,guestState);
+for(const id of ['course','localfiles'])$(id).addEventListener('change',guestState);
+setInterval(guestState,2000);
 </script></body></html>
