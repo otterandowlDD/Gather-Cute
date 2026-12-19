@@ -70,3 +70,5 @@
   .hero-text { font-size: 15px; line-height: 1.85; }
   .hero-btn { margin-top: 16px; }
 }
+
+.shot-date{background-image:url('/assets/gc-date-planning.webp');background-position:center 55%}
