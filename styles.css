@@ -72,3 +72,18 @@
 }
 
 .shot-date{background-image:url('/assets/gc-date-planning.webp');background-position:center 55%}
+
+/* Bilingual, keyboard-accessible service navigation */
+.service-dropdown{position:relative}
+.service-trigger{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;white-space:nowrap;padding:10px 0;color:inherit;font:inherit}
+.service-trigger::-webkit-details-marker{display:none}
+.service-trigger:focus-visible,.service-dropdown-panel a:focus-visible{outline:2px solid #cda89f;outline-offset:3px}
+.service-chevron{height:7px;width:7px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+.service-dropdown[open] .service-chevron{transform:rotate(225deg);margin-top:3px}
+.service-dropdown-panel{position:absolute;right:-120px;top:calc(100% + 10px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:440px;width:min(490px,calc(100vw - 28px));padding:15px;background:#fffdf9;color:#302b27;border:1px solid #ddd2c7;box-shadow:0 14px 40px #302b2730;border-radius:5px;z-index:30;max-height:calc(100dvh - 110px);overflow-y:auto}
+.service-dropdown:not([open]) .service-dropdown-panel{display:none}
+.service-dropdown-panel a{display:flex;align-items:center;line-height:1.45;padding:12px 14px;min-height:44px;border-radius:3px;font-weight:500;font-size:14px}
+.service-dropdown-panel a:hover,.service-dropdown-panel a:focus-visible{background:#f4e8de;color:#5f423b}
+.service-dropdown-panel .all-services-link{border-top:1px solid #ddd2c7;border-radius:0;color:#865a50;grid-column:1/-1}
+@media(max-width:900px){.nav{position:relative}.service-dropdown{position:static}.service-dropdown-panel{right:0;top:calc(100% + 6px);min-width:0;max-width:100%}}
+@media(max-width:620px){.nav{height:auto;min-height:68px;padding:12px 0;flex-wrap:wrap;gap:6px}.nav-links{width:100%;justify-content:space-between;gap:8px}.service-trigger{font-size:13px}.service-dropdown-panel{left:0;right:0;width:100%;grid-template-columns:1fr;max-height:calc(100dvh - 125px);padding:9px}.service-dropdown-panel a{padding:10px 12px;font-size:13px}.service-dropdown-panel .all-services-link{grid-column:auto}}

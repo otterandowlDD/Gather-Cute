@@ -21,6 +21,10 @@ function setLanguage(lang){
     el.placeholder = currentLanguage === 'th' ? el.dataset.thPlaceholder : el.dataset.enPlaceholder;
   });
 
+  document.querySelectorAll('[data-href-th][data-href-en]').forEach(el => {
+    el.href = currentLanguage === 'th' ? el.dataset.hrefTh : el.dataset.hrefEn;
+  });
+
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === currentLanguage);
   });
@@ -48,3 +52,20 @@ function submitForm(event){
 
   window.open('https://line.me/ti/p/~@290rxkzl', '_blank', 'noopener,noreferrer');
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const dropdown = document.getElementById('service-dropdown');
+  if (!dropdown) return;
+  const trigger = dropdown.querySelector('summary');
+  document.addEventListener('click', event => {
+    if (dropdown.open && !dropdown.contains(event.target)) dropdown.open = false;
+  });
+  dropdown.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && dropdown.open) {
+      dropdown.open = false;
+      trigger.focus();
+      event.preventDefault();
+    }
+  });
+  dropdown.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { dropdown.open = false; }));
+});
