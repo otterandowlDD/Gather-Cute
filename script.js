@@ -1,4 +1,5 @@
-let currentLanguage = localStorage.getItem('gatherCuteLanguage') || 'th';
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+let currentLanguage = ['th','en'].includes(requestedLanguage) ? requestedLanguage : (localStorage.getItem('gatherCuteLanguage') || 'th');
 
 function setLanguage(lang){
   currentLanguage = lang === 'en' ? 'en' : 'th';
@@ -29,29 +30,41 @@ function setLanguage(lang){
     btn.classList.toggle('active', btn.dataset.lang === currentLanguage);
   });
 
-  const messageBox = document.getElementById('form-message');
-  if(messageBox) messageBox.textContent = '';
+  updateContactField(false);
+
 }
 
 document.addEventListener('DOMContentLoaded', () => setLanguage(currentLanguage));
 
-function submitForm(event){
-  event.preventDefault();
-  const form = event.target;
-  const service = form.querySelector('select').value;
-  const name = form.querySelector('input').value.trim();
-  const detail = form.querySelector('textarea').value.trim();
-  const messageBox = document.getElementById('form-message');
-  const inquiry = `Gather Cute inquiry\nService: ${service}\nName/Brand: ${name}\nDetails: ${detail}`;
-
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(inquiry).catch(() => {});
-
-  messageBox.textContent = currentLanguage === 'th'
-    ? 'กำลังพาไป LINE @290rxkzl 💚 เตรียมข้อความไว้ให้แล้ว สามารถวางในแชตได้เลย'
-    : 'Opening LINE @290rxkzl 💚 Your inquiry has been copied and is ready to paste into the chat.';
-
-  window.open('https://line.me/ti/p/~@290rxkzl', '_blank', 'noopener,noreferrer');
+function updateContactField(reset){
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+  const field = form.querySelector('#contact-value');
+  const method = form.querySelector('input[name="contact_method"]:checked')?.value || 'Email';
+  if (reset) field.value = '';
+  const labels = {
+    Email: ['อีเมล','Email address','email','you@example.com','email'],
+    LINE: ['LINE ID','LINE ID','text','LINE ID','off'],
+    Phone: ['หมายเลขโทรศัพท์','Phone number','tel','+66 ...','tel'],
+    WhatsApp: ['หมายเลข WhatsApp','WhatsApp number','tel','+66 ...','tel'],
+    WeChat: ['WeChat ID','WeChat ID','text','WeChat ID','off']
+  };
+  const config = labels[method] || labels.Email;
+  form.querySelector('#contact-value-label').textContent = config[currentLanguage === 'en' ? 1 : 0];
+  field.type = config[2];
+  field.placeholder = config[3];
+  field.autocomplete = config[4];
+  field.name = method === 'Email' ? 'email' : 'contact';
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+  form.querySelectorAll('input[name="contact_method"]').forEach(radio => {
+    radio.addEventListener('change', () => updateContactField(true));
+  });
+  form.addEventListener('submit', event => event.preventDefault());
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   const dropdown = document.getElementById('service-dropdown');
