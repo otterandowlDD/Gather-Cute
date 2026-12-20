@@ -31,7 +31,7 @@ function setLanguage(lang){
   });
 
   updateContactField(false);
-
+  showInquiryStatus();
 }
 
 document.addEventListener('DOMContentLoaded', () => setLanguage(currentLanguage));
@@ -57,13 +57,26 @@ function updateContactField(reset){
   field.name = method === 'Email' ? 'email' : 'contact';
 }
 
+function showInquiryStatus(){
+  const message = document.getElementById('form-message');
+  if (!message || new URLSearchParams(location.search).get('inquiry') !== 'sent') return;
+  message.textContent = currentLanguage === 'th'
+    ? 'ขอบคุณค่ะ ระบบได้รับคำขอของคุณแล้ว'
+    : 'Thank you! Your inquiry has been submitted.';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('.contact-form');
   if (!form) return;
   form.querySelectorAll('input[name="contact_method"]').forEach(radio => {
     radio.addEventListener('change', () => updateContactField(true));
   });
-  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('submit', () => {
+    form.querySelector('input[name="_next"]').value = 'https://gather-cute.vercel.app/?lang=' + currentLanguage + '&inquiry=sent#contact';
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+  });
+  window.addEventListener('pageshow', () => { form.querySelector('button[type="submit"]').disabled = false; });
 });
 
 document.addEventListener('DOMContentLoaded', () => {
