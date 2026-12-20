@@ -166,7 +166,11 @@
           </div>
         </div>
       </div>
-      <form class="contact-form" method="POST" action="/api/inquiry">
+      <form class="contact-form" action="https://formsubmit.co/k.hemngern@hotmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Gather Cute inquiry" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value="https://gather-cute.vercel.app/?inquiry=sent#contact" />
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label><span data-th="คุณต้องการทำอะไร?" data-en="What would you like to do?">คุณต้องการทำอะไร?</span>
           <select id="service-select" name="service" required>
             <option value="" data-th="เลือกหนึ่งรายการ" data-en="Choose one">เลือกหนึ่งรายการ</option>
@@ -191,8 +195,8 @@
           </div>
         </fieldset>
         <label for="contact-value"><span id="contact-value-label">อีเมล</span><input id="contact-value" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></label>
-        <p class="contact-privacy" data-th="ข้อมูลของคุณใช้สำหรับติดต่อกลับเกี่ยวกับคำขอนี้เท่านั้น" data-en="Your details will be used to respond to this inquiry.">ข้อมูลของคุณใช้สำหรับติดต่อกลับเกี่ยวกับคำขอนี้เท่านั้น</p>
-        <button class="btn primary full" type="submit" disabled data-th="ส่งคำขอ ♡" data-en="Send inquiry ♡">ส่งคำขอ ♡</button><div id="form-message" class="form-message" aria-live="polite" data-th="ฟอร์มตัวอย่าง — ระบบส่งอีเมลยังไม่ได้เชื่อมต่อ" data-en="Preview — email delivery is not yet configured.">ฟอร์มตัวอย่าง — ระบบส่งอีเมลยังไม่ได้เชื่อมต่อ</div>
+        <p class="contact-privacy" data-th="ข้อมูลจะถูกส่งผ่าน FormSubmit เพื่อให้ Gather Cute ติดต่อกลับเกี่ยวกับคำขอนี้เท่านั้น" data-en="Your details are sent via FormSubmit so Gather Cute can respond to this inquiry.">ข้อมูลจะถูกส่งผ่าน FormSubmit เพื่อให้ Gather Cute ติดต่อกลับเกี่ยวกับคำขอนี้เท่านั้น</p>
+        <button class="btn primary full" type="submit" data-th="ส่งคำขอ ♡" data-en="Send inquiry ♡">ส่งคำขอ ♡</button><div id="form-message" class="form-message" aria-live="polite"></div>
       </form>
     </div></section>
   </main>
